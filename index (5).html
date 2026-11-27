@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tontine CI</title>
+<meta name="theme-color" content="#0E4D3B">
+<meta name="description" content="Gérez vos tontines : qui a cotisé, qui reçoit le pot, relances WhatsApp. Fonctionne sans connexion.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="titre">Tontine CI</h1>
+  <button class="btn ghost" id="retour" data-act="back" hidden>Retour</button>
+  <button class="btn" id="nouveau" data-act="new">Nouvelle tontine</button>
+</header>
+<main id="app"></main>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2>Nouvelle tontine</h2>
+    <label>Nom du groupe
+      <input name="name" required maxlength="40" placeholder="Ex : Les amies de Yopougon">
+    </label>
+    <label>Cotisation par membre (FCFA)
+      <input name="amount" type="number" inputmode="numeric" min="100" step="50" required placeholder="10000">
+    </label>
+    <label>Fréquence
+      <select name="freq">
+        <option value="chaque semaine">Chaque semaine</option>
+        <option value="toutes les 2 semaines">Toutes les 2 semaines</option>
+        <option value="chaque mois" selected>Chaque mois</option>
+      </select>
+    </label>
+    <label>Membres, dans l’ordre de réception du pot
+      <textarea name="members" rows="6" required placeholder="Awa, 0707070707&#10;Koffi, 0505050505&#10;Mariam"></textarea>
+    </label>
+    <p class="aide">Un membre par ligne. Le numéro après la virgule est facultatif : il sert aux relances WhatsApp.</p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-act="cancel">Annuler</button>
+      <button type="submit" class="btn">Créer la tontine</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body>
+</html>
